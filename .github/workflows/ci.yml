@@ -1,0 +1,67 @@
+name: CI (PHP lint + Flutter)
+
+on:
+  push:
+    branches-ignore:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  php-lint:
+    name: php -l (PHP 8.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: none
+      - name: Sintaxis de todos los .php
+        run: |
+          set -e
+          find . -name '*.php' -not -path './assets/lib/*' -print0 | xargs -0 -n1 php -l
+      - name: Auditoría JuDy
+        run: python3 tools/judy_audit.py --strict
+
+  flutter:
+    name: flutter analyze + test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.4  # misma versión usada en desarrollo
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  apk:
+    name: APK release (verificación de compilación)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.4  # misma versión usada en desarrollo
+          cache: true
+      - run: flutter pub get
+      # Sin key.properties no hay firma de release: la APK de CI se firma con
+      # la clave debug solo para comprobar que la configuración Android compila.
+      # La APK distribuible se genera con build-apk.yml y el keystore real.
+      - name: Compilar APK release por ABI
+        run: flutter build apk --release --split-per-abi --dart-define=DEMO_MODE=true

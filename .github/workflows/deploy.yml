@@ -34,10 +34,15 @@ jobs:
             .agents/**
             tools/**
             gems/**
+            mobile/**
+            sql/**
             **/*.sql
             **/*.md
             **/*.docx
             skills-lock.json
+            .mcp.json
+            opencode.json
+            .playwright-mcp/**
             config.php
             config.sample.php
             setup_orca.ps1
