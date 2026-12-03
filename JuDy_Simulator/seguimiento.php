@@ -39,7 +39,8 @@ $rol_usuario = $_SESSION['rol'];
         </div>
         <ul class="navlinks"><li><a href="index.php">Ir a la Portada</a></li></ul>
         <div class="navacciones">
-            <a href="logout.php" class="btn-registro" style="background-color: #dc2626;">Cerrar Sesión</a>
+            <a href="logout.php" class="btn-registro" style="background-color: #dc2626;"
+               data-foca-tip="Cierra tu sesión y vuelve al acceso de la plataforma.">Cerrar Sesión</a>
         </div>
     </nav>
 
@@ -74,7 +75,7 @@ $rol_usuario = $_SESSION['rol'];
         <?php elseif ($rol_usuario === 'empleado'): ?>
             <div class="dashboard-grid">
                 <div class="card">
-                    <h3>Fase 1: Instalación (NOM-029)</h3>
+                    <h3 data-foca-tip="Este módulo cubre riesgos eléctricos y manejo seguro de paneles.">Fase 1: Instalación (NOM-029)</h3>
                     <p style="color: var(--letras-secundarias); font-size: 14px;">Riesgo eléctrico y manejo de paneles.</p>
                     <div class="progress-bar"><div class="progress-fill" style="width: 100%; background: #22c55e;"></div></div>
                     <p style="margin-top: 10px; font-weight: bold; color: #22c55e;">Módulo Completado</p>
@@ -94,5 +95,6 @@ $rol_usuario = $_SESSION['rol'];
             </div>
         <?php endif; ?>
     </div>
+    <script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

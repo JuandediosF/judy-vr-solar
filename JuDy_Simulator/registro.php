@@ -30,7 +30,8 @@
     <div class="login-container">
         <div class="login-box">
             <h2 style="margin-bottom: 25px; text-align: center;">Crear Cuenta de Operador</h2>
-            <form action="procesar_registro.php" method="POST">
+            <form action="procesar_registro.php" method="POST"
+                  data-foca-tip="Completa matrícula, nombre, correo, teléfono y contraseña para solicitar tu registro.">
                 <div class="input-group">
                     <label>Matrícula Escolar</label>
                     <input type="text" name="matricula" placeholder="Ej. ALUM-123" required>
@@ -51,9 +52,11 @@
                     <label>Contraseña</label>
                     <input type="password" name="password" required>
                 </div>
-                <button type="submit" class="btn-registro" style="width: 100%; border: none; cursor: pointer; font-size: 18px;">Solicitar Registro</button>
+                <button type="submit" class="btn-registro" style="width: 100%; border: none; cursor: pointer; font-size: 18px;"
+                        data-foca-tip="Envía la solicitud de registro mediante el proceso actual del sitio.">Solicitar Registro</button>
             </form>
         </div>
     </div>
+    <script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>
