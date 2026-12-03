@@ -66,6 +66,10 @@ python tools/judy_monitor.py --url https://judysimulator.wuaze.com
 
 Esperado: **6/6 endpoints OK** (estado actual). Tras el primer deploy con los secrets, vuelve a ejecutarlo.
 
+## 6. HTTPS
+
+El `.htaccess` de la raíz redirige las solicitudes HTTP a `https://judysimulator.wuaze.com` conservando la ruta y los parámetros. El workflow FTP lo publica en `htdocs/`; no se suben ni reemplazan certificados desde el repositorio. Mantén activo el certificado SSL del dominio en el vPanel de InfinityFree.
+
 ## Seguridad
 
 - Si compartiste una contraseña en cualquier chat, **rótala** en el vPanel antes de cargarla como secret.
