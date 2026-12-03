@@ -44,5 +44,6 @@
         </div>
     </section>
 
+    <script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

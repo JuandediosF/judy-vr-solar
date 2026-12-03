@@ -39,12 +39,14 @@
                 Una plataforma diseñada para evaluar y capacitar a tu personal técnico en un entorno de Realidad Virtual seguro. Evita riesgos eléctricos y caídas practicando las normativas de la STPS (NOM-009, NOM-029) antes de salir al campo.
             </p>
             <div>
-                <a href="seguimiento.php" class="btn-registro" style="font-size: 20px; padding: 15px 30px;">
+                <a href="seguimiento.php" class="btn-registro" style="font-size: 20px; padding: 15px 30px;"
+                   data-foca-tip="Abre el panel de Seguimiento para consultar el avance de los módulos.">
                     Ver Módulos de Entrenamiento
                 </a>
             </div>
         </div>
     </section>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

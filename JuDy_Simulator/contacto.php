@@ -60,7 +60,8 @@
                 ¿Interesado en implementar JuDy Simulator en tu empresa o institución educativa? Envíanos un mensaje.
             </p>
             
-            <form action="#" method="POST">
+            <form action="#" method="POST"
+                  data-foca-tip="Completa los campos requeridos para preparar tu mensaje de contacto.">
                 <div class="input-group">
                     <label for="nombre">Nombre Completo</label>
                     <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
@@ -73,10 +74,12 @@
                     <label for="mensaje">Mensaje</label>
                     <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
                 </div>
-                <button type="submit" class="btn-registro" style="width: 100%; border: none; cursor: pointer; font-size: 18px; padding: 15px;">Enviar Mensaje</button>
+                <button type="submit" class="btn-registro" style="width: 100%; border: none; cursor: pointer; font-size: 18px; padding: 15px;"
+                        data-foca-tip="Envía el formulario de contacto con los datos que escribiste.">Enviar Mensaje</button>
             </form>
         </div>
     </div>
 
+    <script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>
