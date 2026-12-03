@@ -147,3 +147,240 @@ body {
     .navbar { flex-direction: column; gap: 20px; padding: 20px 5%; }
     .navlinks { flex-wrap: wrap; justify-content: center; gap: 15px; }
 }
+
+/* FocaAssistant */
+.foca-assistant {
+    --move-x: 0px;
+    --move-y: 0px;
+    --gaze-x: 0px;
+    --gaze-y: 0px;
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 1200;
+    width: 116px;
+    height: 118px;
+    pointer-events: none;
+    transition: left 450ms ease, right 450ms ease;
+}
+
+.foca-assistant[hidden],
+.foca-panel[hidden],
+.foca-wake[hidden] {
+    display: none;
+}
+
+.foca-assistant[data-dock="left"] {
+    right: auto;
+    left: max(16px, env(safe-area-inset-left));
+}
+
+.foca-mascot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 116px;
+    height: 108px;
+    pointer-events: none;
+    transform: translate3d(var(--move-x), var(--move-y), 0);
+    transition: transform 500ms ease;
+}
+
+.foca-assistant[data-dock="left"] .foca-mascot {
+    right: auto;
+    left: 0;
+}
+
+.foca-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.foca-shadow { fill: rgba(15, 23, 42, .16); }
+.foca-body { fill: #b8dce8; stroke: #426d83; stroke-width: 2; }
+.foca-head { fill: #d7eff4; stroke: #426d83; stroke-width: 2; }
+.foca-fin, .foca-tail { fill: #9dcbd9; stroke: #426d83; stroke-width: 2; stroke-linejoin: round; }
+.foca-eyes { fill: #173042; transform: translate(var(--gaze-x), var(--gaze-y)); transform-origin: 72px 40px; }
+.foca-blink { fill: none; stroke: #426d83; stroke-width: 4; stroke-linecap: round; opacity: 0; transform-origin: center; }
+.foca-nose { fill: #f37021; }
+.foca-smile { fill: none; stroke: #426d83; stroke-width: 1.8; stroke-linecap: round; }
+.foca-cheek { fill: #ef9aa2; opacity: .7; }
+
+.foca-panel {
+    position: fixed;
+    right: 132px;
+    bottom: 20px;
+    width: min(300px, calc(100vw - 32px));
+    color: #0f172a;
+    pointer-events: auto;
+}
+
+.foca-assistant[data-dock="left"] .foca-panel {
+    right: auto;
+    left: 132px;
+}
+
+.foca-bubble {
+    position: relative;
+    padding: 16px 38px 15px 16px;
+    border: 2px solid #426d83;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .2);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.foca-message { margin: 0; }
+
+.foca-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.foca-controls button,
+.foca-close,
+.foca-wake {
+    min-height: 38px;
+    border: 2px solid #426d83;
+    border-radius: 999px;
+    background: #fff;
+    color: #173042;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.foca-controls button { padding: 5px 12px; }
+.foca-close {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 30px;
+    min-height: 30px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.foca-wake {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 8px 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .18);
+}
+
+.foca-assistant[data-dock="left"] .foca-wake {
+    right: auto;
+    left: 0;
+}
+
+.foca-controls button:hover,
+.foca-close:hover,
+.foca-wake:hover {
+    background: #e8f5f8;
+}
+
+.foca-controls button:focus-visible,
+.foca-close:focus-visible,
+.foca-wake:focus-visible {
+    outline: 3px solid #b54708;
+    outline-offset: 3px;
+}
+
+.foca-assistant[data-state="idle"] .foca-body,
+.foca-assistant[data-state="idle"] .foca-head {
+    animation: foca-breathe 3s ease-in-out infinite;
+}
+
+.foca-assistant[data-state="idle"] .foca-fin-right {
+    transform-origin: 87px 88px;
+    animation: foca-flipper 2.8s ease-in-out infinite;
+}
+
+.foca-assistant[data-state="idle"] .foca-blink {
+    animation: foca-blink 5s linear infinite;
+}
+
+.foca-assistant[data-state="speaking"] .foca-fin {
+    transform-origin: 70px 86px;
+    animation: foca-talk 320ms ease-in-out infinite alternate;
+}
+
+.foca-assistant[data-state="swimming"] .foca-mascot {
+    animation: foca-swim 900ms ease-in-out infinite alternate;
+}
+
+.foca-assistant[data-state="curious"] .foca-fin-right {
+    transform-origin: 88px 87px;
+    transform: rotate(-32deg);
+}
+
+.foca-assistant[data-state="curious"] .foca-head {
+    transform: rotate(-5deg);
+    transform-origin: 72px 70px;
+}
+
+.foca-assistant[data-state="curious"][data-look="left"] .foca-fin-right {
+    transform: none;
+}
+
+.foca-assistant[data-state="curious"][data-look="left"] .foca-fin-left {
+    transform-origin: 51px 88px;
+    transform: rotate(28deg);
+}
+
+@keyframes foca-breathe {
+    50% { transform: translateY(-3px) scale(1.015); }
+}
+
+@keyframes foca-flipper {
+    50% { transform: rotate(-9deg); }
+}
+
+@keyframes foca-blink {
+    0%, 48%, 52%, 100% { opacity: 0; transform: scaleY(0); }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes foca-talk {
+    to { transform: rotate(-18deg); }
+}
+
+@keyframes foca-swim {
+    to { transform: translate(-5px, -7px) rotate(-5deg); }
+}
+
+@media (max-width: 480px) {
+    .foca-assistant {
+        right: 10px;
+        bottom: 10px;
+        width: 94px;
+        height: 98px;
+    }
+
+    .foca-assistant[data-dock="left"] { left: 10px; }
+    .foca-mascot { width: 94px; height: 90px; }
+    .foca-panel { left: 12px; right: 12px; bottom: 108px; width: auto; }
+    .foca-assistant[data-dock="left"] .foca-panel { left: 12px; right: 12px; }
+    .foca-bubble { padding: 14px 36px 13px 13px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .foca-assistant,
+    .foca-assistant *,
+    .foca-assistant *::before,
+    .foca-assistant *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

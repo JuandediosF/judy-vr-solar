@@ -46,6 +46,19 @@ Las credenciales (MySQL/FTP/Gmail) no se versionan; se obtienen en el vPanel y s
 - Validación de correo y límite de envíos en el formulario de contacto.
 - Errores PHP ocultos y registrados en `error_log`.
 
+## FocaAssistant
+
+FocaAssistant ofrece consejos contextuales en las pÃ¡ginas pÃºblicas y de seguimiento, mediante el atributo `data-foca-tip` en controles y secciones existentes. El script estÃ¡ en `assets/js/foca-assistant.js` y sus estilos se aÃ±aden a `assets/css/styles.css`; se incluye en `index.php`, `acerca.php`, `avances.php`, `contacto.php`, `registro.php` y `seguimiento.php`.
+
+La mascota respeta `prefers-reduced-motion`, admite teclado y expone sus mensajes mediante una regiÃ³n `aria-live="polite"`. En pantallas estrechas el panel usa el ancho disponible y permanece dentro del viewport.
+
+Para validar el script y la interacciÃ³n:
+
+```sh
+node --check assets/js/foca-assistant.js
+node --test tests/foca-assistant.test.js
+```
+
 ## Antes de publicar
 
 - Rota cualquier contraseña de Gmail que haya aparecido en chats o historiales y usa solo una contraseña de aplicación en `config.php`.

@@ -52,7 +52,8 @@ session_start();
             </p>
         <?php endif; ?>
 
-        <form action="procesar_contacto.php" method="POST">
+        <form action="procesar_contacto.php" method="POST"
+              data-foca-tip="Completa los campos requeridos para preparar tu mensaje de contacto.">
             <div class="input-group">
                 <label for="nombre">Nombre Completo</label>
                 <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
@@ -66,12 +67,14 @@ session_start();
                 <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
             </div>
             <button type="submit" class="btn-registro"
-                    style="width:100%; border:none; cursor:pointer; padding:15px; font-size:18px;">
+                    style="width:100%; border:none; cursor:pointer; padding:15px; font-size:18px;"
+                    data-foca-tip="Envía el formulario de contacto con los datos que escribiste.">
                 Enviar Mensaje
             </button>
         </form>
     </div>
 </div>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>
