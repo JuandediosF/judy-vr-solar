@@ -3,6 +3,7 @@
 //  gestionar_usuarios.php — Panel de administración de usuarios
 //  Solo accesible para usuarios con rol 'gerencia'.
 // ============================================================
+require_once __DIR__ . '/seguridad.php';
 session_start();
 require_once __DIR__ . '/config.php';
 

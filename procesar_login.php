@@ -2,6 +2,7 @@
 // ============================================================
 //  procesar_login.php — Valida credenciales y abre sesión
 // ============================================================
+require_once __DIR__ . '/seguridad.php';
 session_start();
 require_once __DIR__ . '/config.php';
 

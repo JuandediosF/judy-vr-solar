@@ -10,6 +10,7 @@
 //   - aplica un system prompt que prohíbe datos personales,
 //   - filtra la salida para enmascarar correos/teléfonos/IDs.
 // ============================================================
+require_once __DIR__ . '/seguridad.php';
 session_start();
 require_once __DIR__ . '/config.php';
 

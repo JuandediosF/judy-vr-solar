@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seguridad.php';
 session_start();
 ?>
 <!DOCTYPE html>

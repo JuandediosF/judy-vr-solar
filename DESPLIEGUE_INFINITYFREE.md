@@ -79,3 +79,11 @@ El `.htaccess` de la raíz redirige las solicitudes HTTP a `https://judysimulato
 ## Restricción de nombres en InfinityFree
 
 InfinityFree responde **403** (redirección a `errors.infinityfree.net/errors/403/`) a cualquier URL cuya ruta contenga `chat` en minúsculas (`chat.php`, `mychat.php`, `chat_api.txt`, `/assets/chat/`…), exista o no el archivo. Por eso el asistente usa `asistente.php` y `asistente_api.php`. No nombres archivos ni carpetas públicas con `chat`.
+
+
+## TLS y cabeceras de seguridad
+
+- `.htaccess` fuerza HTTPS y el host canónico, y añade HSTS (`max-age=31536000`, sin `includeSubDomains`), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
+- `seguridad.php` configura cookies de sesión `Secure`/`HttpOnly`/`SameSite=Lax` antes de `session_start()` cuando la petición llega por HTTPS (o con `X-Forwarded-Proto: https`).
+- `config.php`, `.env`, `*.sql` y copias no se sirven por HTTP.
+- Verificar: `node --test tests/security.test.js`.

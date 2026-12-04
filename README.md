@@ -48,11 +48,16 @@ Interacción y voz:
 - Al acariciar (hover sostenido) o hacer clic sobre la foca, saluda con una animación alegre; se puede arrastrar a otra esquina con el mouse y su posición queda limitada a la pantalla.
 - Los consejos se leen en voz alta con Web Speech API (`es-MX`). Antes de cada frase se ejecuta `speechSynthesis.cancel()` para evitar colas de audio. El botón 🔊/🔇 junto a *Dormir* y *Minimizar* silencia o reactiva la voz.
 
+## Sitio seguro (HTTPS)
+
+`.htaccess` fuerza HTTPS y el host canónico, envía HSTS (1 año) y cabeceras de seguridad, y bloquea el acceso HTTP a `config.php`, `.env`, `*.sql` y copias. `seguridad.php` configura las cookies de sesión `Secure`/`HttpOnly`/`SameSite=Lax` antes de `session_start()` en todas las páginas. El certificado cubre `*.wuaze.com`; TLS 1.2/1.3 están habilitados y TLS 1.0/1.1 rechazados. Detalles y comandos de verificación en [DESPLIEGUE_INFINITYFREE.md](DESPLIEGUE_INFINITYFREE.md).
+
 Para validar el script y la interacción:
 
 ```sh
 node --check assets/js/foca-assistant.js
 node --test tests/foca-assistant.test.js
+node --test tests/security.test.js
 ```
 
 ## Seguridad aplicada
