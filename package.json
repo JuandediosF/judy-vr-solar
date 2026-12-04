@@ -1,0 +1,14 @@
+{
+  "name": "judy-simulator-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "android:debug": "npx cap sync android && cd android && .\\gradlew.bat assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/cli": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  }
+}

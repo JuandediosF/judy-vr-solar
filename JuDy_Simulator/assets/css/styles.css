@@ -42,7 +42,7 @@ body {
     background: var(--fondo-principal);
     color: var(--letras-principales);
     /* Texto base grande para lectura universal */
-    font-size: 18px; 
+    font-size: 18px;
     line-height: 1.6;
 }
 
@@ -106,6 +106,57 @@ body {
     gap: 15px;
 }
 
+.btn-descarga {
+    background: transparent;
+    color: var(--letras-principales);
+    border: 2px solid var(--letras-especiales);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.foca-assistant {
+    position: relative;
+}
+
+.foca-assistant::after {
+    content: attr(data-foca-tip);
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: max-content;
+    max-width: min(320px, calc(100vw - 32px));
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+    line-height: 1.35;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+    z-index: 1200;
+}
+
+.foca-assistant:hover::after,
+.foca-assistant:focus-visible::after,
+.foca-assistant.is-active::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.foca-assistant:focus-visible,
+.btn-descarga:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
 .btn-registro {
     background-color: var(--letras-especiales);
     color: #ffffff;
@@ -154,5 +205,11 @@ body {
 /* RESPONSIVO (Tablets y Celulares) */
 @media screen and (max-width: 868px) {
     .navbar { flex-direction: column; gap: 20px; padding: 20px 5%; }
-    .navlinks { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .navlinks { flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .navacciones { width: 100%; justify-content: center; }
+    .btn-descarga { padding: 10px 14px; }
+    .foca-assistant::after { right: auto; left: 50%; transform: translate(-50%, -4px); }
+    .foca-assistant:hover::after,
+    .foca-assistant:focus-visible::after,
+    .foca-assistant.is-active::after { transform: translate(-50%, 0); }
 }

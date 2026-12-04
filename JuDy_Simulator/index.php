@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JuDy Simulator - Inicio</title>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/foca-assistant.js" defer></script>
 </head>
 <body>
 
@@ -28,6 +29,7 @@
         </ul>
 
         <div class="navacciones">
+            <a href="/downloads/mi-app-foca.apk" download="AsistenteFoca.apk" class="btn-descarga foca-assistant" data-foca-tip="Haz clic aquí para descargar e instalar esta aplicación en tu teléfono Android">Descargar app</a>
             <a href="login.php" class="btn-registro">Iniciar sesión</a>
         </div>
     </nav>

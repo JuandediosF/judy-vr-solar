@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Cuenta - JuDy Simulator</title>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/foca-assistant.js" defer></script>
     <style>
         .login-container { display: flex; justify-content: center; align-items: center; padding: 40px 20px; }
         .login-box { background: var(--fondo-tarjeta); padding: 40px; border-radius: 12px; border: 1px solid var(--borde-color); width: 100%; max-width: 500px; }
@@ -25,6 +26,9 @@
             </a>
         </div>
         <ul class="navlinks"><li><a href="index.php">Volver al Inicio</a></li></ul>
+        <div class="navacciones">
+            <a href="/downloads/mi-app-foca.apk" download="AsistenteFoca.apk" class="btn-descarga foca-assistant" data-foca-tip="Haz clic aquí para descargar e instalar esta aplicación en tu teléfono Android">Descargar app</a>
+        </div>
     </nav>
 
     <div class="login-container">
