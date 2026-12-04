@@ -1,0 +1,12 @@
+{
+  "appId": "com.utsue.judysimulator",
+  "appName": "JuDy Simulator",
+  "webDir": "www",
+  "server": {
+    "url": "https://judysimulator.wuaze.com",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

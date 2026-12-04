@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto - JuDy Simulator</title>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/foca-assistant.js" defer></script>
     <style>
         .login-container {
             display: flex; justify-content: center; align-items: flex-start;
@@ -49,6 +50,7 @@
         </ul>
 
         <div class="navacciones">
+            <a href="/downloads/mi-app-foca.apk" download="AsistenteFoca.apk" class="btn-descarga foca-assistant" data-foca-tip="Haz clic aquí para descargar e instalar esta aplicación en tu teléfono Android">Descargar app</a>
             <a href="login.php" class="btn-registro">Iniciar sesión</a>
         </div>
     </nav>
@@ -59,7 +61,7 @@
             <p style="text-align: center; color: var(--letras-secundarias); margin-bottom: 30px;">
                 ¿Interesado en implementar JuDy Simulator en tu empresa o institución educativa? Envíanos un mensaje.
             </p>
-            
+
             <form action="#" method="POST">
                 <div class="input-group">
                     <label for="nombre">Nombre Completo</label>

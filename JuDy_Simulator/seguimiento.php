@@ -14,6 +14,7 @@ $rol_usuario = $_SESSION['rol'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Seguimiento - JuDy Simulator</title>
     <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/foca-assistant.js" defer></script>
     <style>
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
         .card { background: var(--fondo-tarjeta); padding: 25px; border-radius: 12px; border: 1px solid var(--borde-color); }
@@ -39,6 +40,7 @@ $rol_usuario = $_SESSION['rol'];
         </div>
         <ul class="navlinks"><li><a href="index.php">Ir a la Portada</a></li></ul>
         <div class="navacciones">
+            <a href="/downloads/mi-app-foca.apk" download="AsistenteFoca.apk" class="btn-descarga foca-assistant" data-foca-tip="Haz clic aquí para descargar e instalar esta aplicación en tu teléfono Android">Descargar app</a>
             <a href="logout.php" class="btn-registro" style="background-color: #dc2626;">Cerrar Sesión</a>
         </div>
     </nav>

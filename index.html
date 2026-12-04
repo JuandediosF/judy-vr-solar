@@ -5,6 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JudySimulator</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".foca-assistant").forEach(function (assistant) {
+                assistant.addEventListener("click", function () {
+                    assistant.classList.toggle("is-active");
+                });
+                assistant.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        assistant.classList.add("is-active");
+                    }
+                    if (event.key === "Escape") {
+                        assistant.classList.remove("is-active");
+                    }
+                });
+                assistant.addEventListener("blur", function () {
+                    assistant.classList.remove("is-active");
+                });
+            });
+        });
+    </script>
 </head>
 <body>
 
@@ -20,9 +40,10 @@
             <li><a href="#desarrolladores">Desarrolladores</a></li>
         </ul>
         <div class="navaccion">
+            <a href="/downloads/mi-app-foca.apk" download="AsistenteFoca.apk" class="btn-descarga foca-assistant" data-foca-tip="Haz clic aquí para descargar e instalar esta aplicación en tu teléfono Android">Descargar app</a>
             <a href="Iniciosesion">Iniciar sesión</a>
         </div>
     </nav>
-    
+
 </body>
 </html>

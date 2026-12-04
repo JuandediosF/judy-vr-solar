@@ -14,7 +14,7 @@ $nombre = $_POST['nombre'];
 $correo = $_POST['correo'];
 $telefono = $_POST['telefono'];
 $password = $_POST['password'];
-$rol = 'empleado'; 
+$rol = 'empleado';
 $estatus = 'pendiente';
 
 $sql = "INSERT INTO USUARIOS (matricula, nombre_completo, email, telefono, password, rol, estatus) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -22,17 +22,17 @@ $stmt = $conexion->prepare($sql);
 $stmt->bind_param("sssssss", $matricula, $nombre, $correo, $telefono, $password, $rol, $estatus);
 
 if ($stmt->execute()) {
-    $token = md5($matricula . "JuDy2026"); 
-    
+    $token = md5($matricula . "JuDy2026");
+
     $mail = new PHPMailer(true);
     try {
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com';
         $mail->SMTPAuth = true;
-        
-        $mail->Username = 'dilan.cano2025@gmail.com'; 
-        $mail->Password = 'slnxdhfpbufyxwpf'; 
-        
+
+        $mail->Username = getenv('JUDY_SMTP_USERNAME') ?: '';
+        $mail->Password = getenv('JUDY_SMTP_PASSWORD') ?: '';
+
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
 
@@ -41,7 +41,7 @@ if ($stmt->execute()) {
 
         $mail->isHTML(true);
         $mail->Subject = 'Nueva solicitud de registro - JuDy Simulator';
-        
+
         $enlace_aprobacion = "http://localhost/JuDy_Simulator/aprobar.php?m=" . urlencode($matricula) . "&t=" . $token;
 
         $mail->Body = "
