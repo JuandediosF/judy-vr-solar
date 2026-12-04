@@ -89,6 +89,7 @@ function createHarness(reducedMotion = false) {
         (document.listeners[name] || []).forEach((callback) => callback(event));
     };
 
+    const spoken = [];
     const window = new FakeElement('window');
     window.innerWidth = 900;
     window.innerHeight = 700;
@@ -104,12 +105,18 @@ function createHarness(reducedMotion = false) {
         timers.clear();
         pending.forEach((callback) => callback());
     };
+    window.speechSynthesis = {
+        canceled: 0,
+        cancel() { this.canceled += 1; },
+        speak(utterance) { spoken.push({ text: utterance.text, lang: utterance.lang }); }
+    };
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
 
     const assistant = createFocaAssistant(document, window);
     assistant.wakeButton.focus = () => {
         document.activeElement = assistant.wakeButton;
     };
-    return { document, window, assistant };
+    return { document, window, assistant, spoken };
 }
 
 function findByClass(root, className) {
@@ -135,11 +142,14 @@ test('renders an accessible, pointer-controlled assistant and starts speaking', 
     assert.match(findByClass(assistant.root, 'foca-mascot').innerHTML, /<svg/);
     assert.equal(findByClass(assistant.root, 'foca-sleep').getAttribute('aria-label'), 'Dormir a FocaAssistant');
     assert.equal(findByClass(assistant.root, 'foca-minimize').getAttribute('aria-label'), 'Minimizar FocaAssistant');
+    assert.ok(assistant.muteButton, 'debe existir el botón de silencio');
+    assert.equal(assistant.muteButton.getAttribute('aria-label'), 'Silenciar voz de FocaAssistant');
     window.runTimers();
     assert.equal(assistant.root.getAttribute('data-state'), 'idle');
 
     const css = fs.readFileSync(path.join(__dirname, '../assets/css/styles.css'), 'utf8');
     assert.match(css, /\.foca-assistant\s*\{[^}]*pointer-events:\s*none/s);
+    assert.match(css, /\.foca-svg\s*\{[^}]*pointer-events:\s*auto/s);
     assert.match(css, /\.foca-panel\s*\{[^}]*pointer-events:\s*auto/s);
     assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
@@ -163,6 +173,7 @@ test('delegated tips include button context and progress from speaking to curiou
     document.body.appendChild(button);
 
     document.emit('pointerover', { target: button });
+    window.runTimers(); // debounce de 150ms
 
     assert.equal(assistant.message.textContent, 'Botón: Guardar. Conserva los cambios de este formulario.');
     assert.equal(assistant.root.getAttribute('data-state'), 'speaking');
@@ -170,8 +181,105 @@ test('delegated tips include button context and progress from speaking to curiou
     assert.equal(assistant.root.getAttribute('data-state'), 'curious');
 });
 
+test('debounce descarta eventos en cadena y limpia el mensaje anterior', () => {
+    const { document, assistant, window } = createHarness();
+    const first = new FakeElement('a');
+    first.textContent = 'Inicio';
+    first.setAttribute('data-foca-tip', 'Vuelve a la portada.');
+    const second = new FakeElement('a');
+    second.textContent = 'Ayuda';
+    second.setAttribute('data-foca-tip', 'Consulta la ayuda.');
+    document.body.appendChild(first);
+    document.body.appendChild(second);
+
+    document.emit('pointerover', { target: first });
+    document.emit('pointerover', { target: second });
+    window.runTimers();
+
+    assert.equal(assistant.message.textContent, 'Enlace: Ayuda. Consulta la ayuda.');
+    assert.equal(assistant.message.textContent.includes('Inicio'), false);
+});
+
+test('tips se leen en es-MX cancelando la frase anterior', () => {
+    const { document, assistant, window, spoken } = createHarness();
+    const first = new FakeElement('a');
+    first.textContent = 'Uno';
+    first.setAttribute('data-foca-tip', 'Primer consejo.');
+    const second = new FakeElement('a');
+    second.textContent = 'Dos';
+    second.setAttribute('data-foca-tip', 'Segundo consejo.');
+    document.body.appendChild(first);
+    document.body.appendChild(second);
+
+    document.emit('pointerover', { target: first });
+    window.runTimers();
+    assert.equal(spoken.length, 1);
+    assert.equal(spoken[0].lang, 'es-MX');
+    assert.ok(window.speechSynthesis.canceled >= 1);
+
+    const canceladas = window.speechSynthesis.canceled;
+    document.emit('pointerover', { target: second });
+    window.runTimers();
+    assert.equal(spoken.length, 2);
+    assert.ok(window.speechSynthesis.canceled > canceladas);
+});
+
+test('el botón de silencio desactiva la voz y cancela el audio', () => {
+    const { document, assistant, window, spoken } = createHarness();
+    const link = new FakeElement('a');
+    link.textContent = 'Normas';
+    link.setAttribute('data-foca-tip', 'Revisa la NOM-009.');
+    document.body.appendChild(link);
+
+    assistant.muteButton.dispatch('click');
+    assert.equal(assistant.root.getAttribute('data-muted'), 'true');
+    assert.equal(assistant.muteButton.getAttribute('aria-label'), 'Activar voz de FocaAssistant');
+    document.emit('pointerover', { target: link });
+    window.runTimers();
+    assert.equal(spoken.length, 0, 'silenciada no debe hablar');
+
+    assistant.muteButton.dispatch('click');
+    assert.equal(assistant.root.getAttribute('data-muted'), 'false');
+    document.emit('pointerover', { target: link });
+    window.runTimers();
+    assert.equal(spoken.length, 1, 'al reactivar debe volver a hablar');
+});
+
+test('al acariciar o hacer clic en la foca saluda con animación alegre', () => {
+    const { assistant, window } = createHarness();
+    const mascot = assistant.mascot;
+
+    mascot.dispatch('click');
+    assert.equal(assistant.root.getAttribute('data-state'), 'happy');
+    assert.match(assistant.message.textContent, /¡Hola!/);
+
+    mascot.dispatch('pointerenter');
+    window.runTimers();
+    assert.equal(assistant.root.getAttribute('data-state'), 'happy');
+    mascot.dispatch('pointerleave');
+    window.runTimers();
+    assert.equal(assistant.root.getAttribute('data-state'), 'idle');
+});
+
+test('arrastrar la foca la mantiene dentro del viewport', () => {
+    const { document, assistant, window } = createHarness();
+    assistant.root.rect = { left: 780, top: 580, right: 896, bottom: 688, width: 116, height: 108 };
+    assistant.mascot.rect = assistant.root.rect;
+
+    assistant.mascot.dispatch('pointerdown', { clientX: 800, clientY: 600 });
+    assert.equal(assistant.root.getAttribute('data-dragging'), 'true');
+    document.emit('pointermove', { clientX: 5000, clientY: 5000 });
+    assert.ok(parseInt(assistant.root.style.left, 10) >= 0);
+    assert.ok(parseInt(assistant.root.style.left, 10) <= window.innerWidth - 116);
+    assert.ok(parseInt(assistant.root.style.top, 10) >= 0);
+    assert.ok(parseInt(assistant.root.style.top, 10) <= window.innerHeight - 108);
+
+    document.emit('pointerup', {});
+    assert.equal(assistant.root.getAttribute('data-dragging'), null);
+});
+
 test('delegated focus on a form field uses the nearest form tip', () => {
-    const { document, assistant } = createHarness();
+    const { document, assistant, window } = createHarness();
     const form = new FakeElement('form');
     form.setAttribute('data-foca-tip', 'Completa los datos requeridos antes de enviar.');
     document.body.appendChild(form);
@@ -186,16 +294,18 @@ test('delegated focus on a form field uses the nearest form tip', () => {
     group.appendChild(input);
 
     document.emit('focusin', { target: input });
+    window.runTimers();
     assert.equal(assistant.message.textContent, 'Campo: Correo Electrónico. Completa los datos requeridos antes de enviar.');
 
     input.setAttribute('data-foca-tip', 'Escribe un correo válido.');
     input.setAttribute('placeholder', 'nombre@ejemplo.com');
     document.emit('focusin', { target: input });
+    window.runTimers();
     assert.equal(assistant.message.textContent, 'Campo: Correo Electrónico. Escribe un correo válido.');
 });
 
 test('close suppresses the current target until another tip is visited', () => {
-    const { document, assistant } = createHarness();
+    const { document, assistant, window } = createHarness();
     const first = new FakeElement('a');
     first.textContent = 'Inicio';
     first.setAttribute('data-foca-tip', 'Vuelve a la portada.');
@@ -206,11 +316,14 @@ test('close suppresses the current target until another tip is visited', () => {
     document.body.appendChild(second);
 
     document.emit('pointerover', { target: first });
+    window.runTimers();
     findByClass(assistant.root, 'foca-close').dispatch('click');
     document.emit('pointerover', { target: first });
+    window.runTimers();
     assert.equal(assistant.panel.hidden, true);
 
     document.emit('pointerover', { target: second });
+    window.runTimers();
     assert.equal(assistant.panel.hidden, false);
     assert.equal(assistant.message.textContent, 'Enlace: Seguimiento. Consulta el avance.');
 });
@@ -239,11 +352,11 @@ test('hiding a focused assistant control moves keyboard focus to the wake contro
     }
 });
 
-test('pointer movement swims at the opposite edge unless reduced motion is requested', () => {
+test('pointer movement swims but never docks to the opposite edge', () => {
     const moving = createHarness();
     moving.document.emit('pointermove', { clientX: 800, clientY: 400 });
     assert.equal(moving.assistant.root.getAttribute('data-state'), 'swimming');
-    assert.equal(moving.assistant.root.getAttribute('data-dock'), 'left');
+    assert.equal(moving.assistant.root.getAttribute('data-dock'), 'right');
 
     const reduced = createHarness(true);
     reduced.document.emit('pointermove', { clientX: 800, clientY: 400 });
@@ -262,7 +375,7 @@ test('all four CSS states and current-page tips remain documented and integrated
     const pages = ['index.php', 'acerca.php', 'avances.php', 'contacto.php', 'registro.php', 'seguimiento.php'];
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 
-    for (const state of ['idle', 'speaking', 'swimming', 'curious']) {
+    for (const state of ['idle', 'speaking', 'swimming', 'curious', 'happy']) {
         assert.match(css, new RegExp('\\.foca-assistant\\[data-state="' + state + '"\\]'));
     }
     assert.match(indexPage, /href="seguimiento\.php"[^>]*data-foca-tip=/s);

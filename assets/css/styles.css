@@ -196,6 +196,18 @@ body {
     width: 100%;
     height: 100%;
     overflow: visible;
+    /* Solo el personaje recibe el cursor; el contenedor transparente no. */
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+}
+
+.foca-assistant[data-dragging="true"] {
+    transition: none;
+}
+
+.foca-assistant[data-dragging="true"] .foca-svg {
+    cursor: grabbing;
 }
 
 .foca-shadow { fill: rgba(15, 23, 42, .16); }
@@ -335,6 +347,24 @@ body {
 .foca-assistant[data-state="curious"][data-look="left"] .foca-fin-left {
     transform-origin: 51px 88px;
     transform: rotate(28deg);
+}
+
+/* Saludo alegre al acariciar / hacer clic en la foca. */
+.foca-assistant[data-state="happy"] .foca-mascot {
+    animation: foca-jump 600ms ease-in-out 2;
+}
+
+.foca-assistant[data-state="happy"] .foca-fin {
+    transform-origin: 70px 86px;
+    animation: foca-clap 300ms ease-in-out 4 alternate;
+}
+
+@keyframes foca-jump {
+    50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes foca-clap {
+    to { transform: rotate(14deg); }
 }
 
 @keyframes foca-breathe {
