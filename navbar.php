@@ -29,7 +29,7 @@ $es_gerencia   = $sesion_activa && ($_SESSION['rol'] ?? '') === 'gerencia';
     <?php if ($nav_tipo === 'publica'): ?>
     <ul class="navlinks">
         <li><a href="index.php">Inicio</a></li>
-        <li><a href="avances.php">Avances VR</a></li>
+        <li><a href="avances.php" data-foca-tip="Consulta el progreso actual de los módulos de Realidad Virtual.">Avances VR</a></li>
         <li><a href="acerca.php">Acerca de</a></li>
         <li><a href="asistente.php">Asistente Virtual</a></li>
         <li><a href="contacto.php">¡Contáctanos!</a></li>
@@ -37,7 +37,8 @@ $es_gerencia   = $sesion_activa && ($_SESSION['rol'] ?? '') === 'gerencia';
     <div class="navacciones">
         <?php if ($sesion_activa): ?>
             <a href="seguimiento.php" class="btn-registro">Ir al Panel</a>
-            <a href="logout.php" class="btn-registro" style="background-color:#dc2626; margin-left:10px;">Cerrar Sesión</a>
+            <a href="logout.php" class="btn-registro" style="background-color:#dc2626; margin-left:10px;"
+               data-foca-tip="Cierra tu sesión y vuelve al acceso de la plataforma.">Cerrar Sesión</a>
         <?php else: ?>
             <a href="login.php" class="btn-registro">Iniciar Sesión</a>
         <?php endif; ?>
@@ -54,7 +55,8 @@ $es_gerencia   = $sesion_activa && ($_SESSION['rol'] ?? '') === 'gerencia';
         <li><a href="contacto.php">Contacto</a></li>
     </ul>
     <div class="navacciones">
-        <a href="logout.php" class="btn-registro" style="background-color:#dc2626;">Cerrar Sesión</a>
+        <a href="logout.php" class="btn-registro" style="background-color:#dc2626;"
+           data-foca-tip="Cierra tu sesión y vuelve al acceso de la plataforma.">Cerrar Sesión</a>
     </div>
 
     <?php elseif ($nav_tipo === 'auth'): ?>

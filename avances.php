@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seguridad.php';
 session_start();
 ?>
 <!DOCTYPE html>
@@ -34,5 +35,6 @@ session_start();
     </div>
 </section>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

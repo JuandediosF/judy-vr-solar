@@ -3,6 +3,7 @@
 //  gestionar_avances.php — Panel de administración de avances VR
 //  Solo accesible para usuarios con rol 'gerencia'.
 // ============================================================
+require_once __DIR__ . '/seguridad.php';
 session_start();
 require_once __DIR__ . '/config.php';
 

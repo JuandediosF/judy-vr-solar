@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seguridad.php';
 session_start();
 ?>
 <!DOCTYPE html>
@@ -50,7 +51,8 @@ include __DIR__ . '/navbar.php';
             </p>
         <?php endif; ?>
 
-        <form action="procesar_registro.php" method="POST">
+        <form action="procesar_registro.php" method="POST"
+              data-foca-tip="Completa matrícula, nombre, correo, teléfono y contraseña para solicitar tu registro.">
             <div class="input-group">
                 <label for="matricula">Matrícula / ID</label>
                 <input type="text" id="matricula" name="matricula"
@@ -78,7 +80,8 @@ include __DIR__ . '/navbar.php';
                        minlength="8" required>
             </div>
             <button type="submit" class="btn-registro"
-                    style="width:100%; border:none; cursor:pointer; font-size:18px;">
+                    style="width:100%; border:none; cursor:pointer; font-size:18px;"
+                    data-foca-tip="Envía la solicitud mediante el proceso actual de registro.">
                 Enviar Solicitud
             </button>
         </form>
@@ -95,5 +98,6 @@ include __DIR__ . '/navbar.php';
     </div>
 </div>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

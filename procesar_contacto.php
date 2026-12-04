@@ -4,6 +4,7 @@
 //  al administrador vía SMTP Gmail (PHPMailer).
 // ============================================================
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/seguridad.php';
 session_start();
 
 use PHPMailer\PHPMailer\PHPMailer;

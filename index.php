@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/seguridad.php';
 session_start();
 ?>
 <!DOCTYPE html>
@@ -23,11 +24,13 @@ session_start();
         </p>
         <div>
             <?php if (isset($_SESSION['id_usuario'])): ?>
-                <a href="seguimiento.php" class="btn-registro" style="font-size:20px; padding:15px 30px;">
+                <a href="seguimiento.php" class="btn-registro" style="font-size:20px; padding:15px 30px;"
+                   data-foca-tip="Abre tu panel para consultar el avance de los módulos.">
                     Ir a Mi Panel
                 </a>
             <?php else: ?>
-                <a href="login.php" class="btn-registro" style="font-size:20px; padding:15px 30px;">
+                <a href="login.php" class="btn-registro" style="font-size:20px; padding:15px 30px;"
+                   data-foca-tip="Inicia sesión para consultar tus módulos de entrenamiento.">
                     Comenzar Ahora
                 </a>
             <?php endif; ?>
@@ -35,5 +38,6 @@ session_start();
     </div>
 </section>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>

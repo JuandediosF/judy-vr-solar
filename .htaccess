@@ -1,3 +1,39 @@
+# ============================================================
+#  .htaccess — JuDy Simulator (Apache / InfinityFree)
+#  HTTPS canónico + cabeceras de seguridad + archivos sensibles.
+# ============================================================
 RewriteEngine On
+
+# Evita bucles detrás de un proxy que termina TLS (openresty).
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://judysimulator.wuaze.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://judysimulator.wuaze.com%{REQUEST_URI} [R=301,L,NE]
+
+# Host canónico también cuando ya se entra por HTTPS.
+RewriteCond %{HTTP_HOST} !^judysimulator\.wuaze\.com$ [NC]
+RewriteRule ^ https://judysimulator.wuaze.com%{REQUEST_URI} [R=301,L,NE]
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    # HSTS: 1 año. No se usa includeSubDomains para no afectar a otros
+    # subdominios compartidos de wuaze.com.
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Nunca servir configuración, credenciales ni copias de la BD por HTTP.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config\.php|\.env|\.env\..*|.*\.sql|.*\.bak|.*\.old|.*~)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_authz_core.c>
+    <FilesMatch "^(config\.php|\.env|\.env\..*|.*\.sql|.*\.bak|.*\.old|.*~)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

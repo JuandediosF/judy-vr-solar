@@ -2,6 +2,7 @@
 // ============================================================
 //  seguimiento.php — Panel principal del usuario autenticado
 // ============================================================
+require_once __DIR__ . '/seguridad.php';
 session_start();
 require_once __DIR__ . '/config.php';
 
@@ -95,7 +96,7 @@ $rol_usuario    = $_SESSION['rol'] ?? 'sin_rol';
             <div class="dashboard-grid">
                 <?php while ($av = $resultado_avances->fetch_assoc()): ?>
                     <div class="card">
-                        <h3><?= htmlspecialchars($av['modulo']) ?></h3>
+                        <h3 data-foca-tip="Consulta aquí el avance y el estado de este módulo de entrenamiento."><?= htmlspecialchars($av['modulo']) ?></h3>
                         <div class="progress-bar">
                             <div class="progress-fill" style="width:<?= (int)$av['porcentaje'] ?>%;"></div>
                         </div>
@@ -125,5 +126,6 @@ $rol_usuario    = $_SESSION['rol'] ?? 'sin_rol';
     <?php endif; ?>
 </div>
 
+<script src="assets/js/foca-assistant.js" defer></script>
 </body>
 </html>
